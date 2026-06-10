@@ -1,0 +1,33 @@
+---
+import JornadaPost from '../../layouts/JornadaPost.astro';
+import mainImg from '../../assets/mainimg.png';
+import '../../styles/jornadas-shared.css';
+---
+
+<JornadaPost
+  title="PRETEMPORADA"
+  description="Hoja de ruta inicial para el trabajo del equipo."
+  pubDate={new Date('2026-06-10')}
+  showDate={false}
+  heroImage={mainImg}
+>
+  <section>
+    <p>
+      Bienvenidas a la pretemporada del Infantil 2013 A Femenino.
+      En esta web encontraras el punto de partida del equipo, la evolucion del grupo y los focos de trabajo que iremos desarrollando durante la temporada.
+    </p>
+
+    <p>
+      Esta jornada nos servira como hoja de ruta para cumplir objetivos clave:
+    </p>
+
+    <ul>
+      <li>Desarrollo de habilidades individuales basicas. (Técnica individual)</li>
+      <li>Lecturas del 1v1.</li>
+      <li>Pases. (Cómo y cuándo darlos)</li>
+      <li>Ocupacion de espacios.</li>
+      <li>Finalizaciones cerca del aro con ventaja.</li>
+      <li>Comunicacion y ajustes defensivos basicos.</li>
+    </ul>
+  </section>
+</JornadaPost>

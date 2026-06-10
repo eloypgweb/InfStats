@@ -1,0 +1,215 @@
+.match-info h3 {
+	text-align: center;
+	margin-bottom: 2rem;
+	color: rgb(var(--accent));
+}
+
+.match-result {
+	text-align: center;
+	margin: 2rem auto;
+	padding: 2rem;
+	border-radius: var(--radius-xl);
+	max-width: 500px;
+	transition: transform var(--transition-normal), box-shadow var(--transition-normal);
+}
+
+.match-result:hover {
+	transform: translateY(-4px);
+	box-shadow: var(--shadow-xl);
+}
+
+.match-result.victory {
+	background: linear-gradient(135deg, rgba(34, 197, 94, 0.15) 0%, rgba(22, 163, 74, 0.1) 100%);
+	border: 2px solid rgba(34, 197, 94, 0.3);
+}
+
+.match-result.defeat {
+	background: linear-gradient(135deg, rgba(239, 68, 68, 0.15) 0%, rgba(220, 38, 38, 0.1) 100%);
+	border: 2px solid rgba(239, 68, 68, 0.3);
+}
+
+.score-container {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	gap: 1.5rem;
+	margin-bottom: 1rem;
+}
+
+.team-score {
+	font-size: 3.5rem;
+	font-weight: 900;
+	line-height: 1;
+	padding: 0.5rem 1.5rem;
+	border-radius: var(--radius-lg);
+	background: rgba(255, 255, 255, 0.05);
+	min-width: 100px;
+	transition: all var(--transition-normal);
+}
+
+.victory .team-score.winner {
+	color: rgb(34, 197, 94);
+	background: rgba(34, 197, 94, 0.1);
+	transform: scale(1.15);
+	box-shadow: 0 0 30px rgba(34, 197, 94, 0.4);
+	animation: scoreGlowVictory 2s infinite;
+}
+
+.defeat .team-score.winner {
+	color: rgb(239, 68, 68);
+	background: rgba(239, 68, 68, 0.1);
+	transform: scale(1.15);
+	box-shadow: 0 0 30px rgba(239, 68, 68, 0.4);
+	animation: scoreGlowDefeat 2s infinite;
+}
+
+@keyframes scoreGlowVictory {
+	0%, 100% {
+		box-shadow: 0 0 20px rgba(34, 197, 94, 0.3);
+	}
+	50% {
+		box-shadow: 0 0 40px rgba(34, 197, 94, 0.6);
+	}
+}
+
+@keyframes scoreGlowDefeat {
+	0%, 100% {
+		box-shadow: 0 0 20px rgba(239, 68, 68, 0.3);
+	}
+	50% {
+		box-shadow: 0 0 40px rgba(239, 68, 68, 0.6);
+	}
+}
+
+.team-score.opponent {
+	color: rgb(var(--gray-dark));
+	opacity: 0.8;
+}
+
+.team-score.home {
+	color: rgb(var(--gray-dark));
+}
+
+.score-separator {
+	font-size: 2.5rem;
+	font-weight: 300;
+	color: rgba(255, 255, 255, 0.4);
+}
+
+.result-badge {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.5rem;
+	padding: 0.75rem 1.5rem;
+	border-radius: var(--radius-full);
+	font-weight: 700;
+	font-size: 1.1rem;
+	letter-spacing: 0.05em;
+	margin-top: 0.5rem;
+	transition: transform var(--transition-normal);
+}
+
+.result-badge:hover {
+	transform: scale(1.05);
+}
+
+.victory .result-badge {
+	background: linear-gradient(135deg, rgb(34, 197, 94) 0%, rgb(22, 163, 74) 100%);
+	color: white;
+	box-shadow: var(--shadow-lg);
+}
+
+.defeat .result-badge {
+	background: linear-gradient(135deg, rgb(239, 68, 68) 0%, rgb(220, 38, 38) 100%);
+	color: white;
+	box-shadow: var(--shadow-lg);
+}
+
+.badge-icon {
+	font-size: 1.3rem;
+	animation: pulse 2s ease-in-out infinite;
+}
+
+.badge-text {
+	text-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+@keyframes pulse {
+	0%, 100% {
+		transform: scale(1);
+	}
+	50% {
+		transform: scale(1.15);
+	}
+}
+
+@media (max-width: 768px) {
+	.match-result {
+		padding: 1.5rem;
+		margin: 1.5rem auto;
+	}
+
+	.team-score {
+		font-size: 2.5rem;
+		min-width: 80px;
+		padding: 0.4rem 1rem;
+	}
+
+	.score-separator {
+		font-size: 2rem;
+	}
+
+	.result-badge {
+		font-size: 0.95rem;
+		padding: 0.6rem 1.2rem;
+	}
+
+	.badge-icon {
+		font-size: 1.1rem;
+	}
+}
+
+/* YouTube match link styles */
+.match-video {
+	display: flex;
+ 	justify-content: center;
+ 	margin: 1.25rem auto 2rem;
+}
+
+.video-link {
+ 	display: inline-flex;
+ 	align-items: center;
+ 	gap: 0.75rem;
+ 	background: linear-gradient(90deg, #ff6a00 0%, #ee0979 100%);
+ 	color: white;
+ 	padding: 0.85rem 1.2rem;
+ 	border-radius: 14px;
+ 	font-weight: 800;
+ 	text-decoration: none;
+ 	box-shadow: 0 8px 24px rgba(0,0,0,0.18);
+ 	transition: transform 180ms ease, box-shadow 180ms ease, opacity 180ms ease;
+}
+
+.video-link:hover,
+.video-link:focus {
+ 	transform: translateY(-4px);
+ 	opacity: 0.98;
+ 	box-shadow: 0 14px 40px rgba(0,0,0,0.22);
+}
+
+.video-link .video-icon {
+ 	font-size: 1.05rem;
+}
+
+@media (max-width: 1024px) {
+ 	.video-link {
+ 		width: min(520px, 100%);
+ 		padding: 0.75rem 1rem;
+ 		font-size: 0.98rem;
+ 	}
+}
+
+@media (max-width: 480px) {
+ 	.match-video { margin: 0.9rem auto 1.5rem; }
+ 	.video-link { width: calc(100% - 2rem); justify-content: center; font-size: 0.95rem; }
+}

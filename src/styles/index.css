@@ -1,0 +1,1376 @@
+/* Reset y base */
+* {
+	margin: 0;
+	padding: 0;
+	box-sizing: border-box;
+}
+
+/* Hero Section */
+.hero {
+	background: linear-gradient(135deg, var(--hero-bg-start) 0%, var(--hero-bg-middle) 50%, var(--hero-bg-end) 100%);
+	padding: 80px 20px;
+    /* Slightly reduced min-height so page doesn't feel too tall when sections are removed */
+    min-height: 60vh;
+	display: flex;
+	align-items: center;
+	position: relative;
+	overflow: hidden;
+}
+
+.hero::before {
+	content: '';
+	position: absolute;
+	top: 0;
+	left: 0;
+	right: 0;
+	bottom: 0;
+	background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000"><polygon fill="%23ffffff08" points="0,1000 1000,0 1000,1000"/></svg>');
+	pointer-events: none;
+}
+
+.hero-content {
+	max-width: 1200px;
+	margin: 0 auto;
+	display: grid;
+	grid-template-columns: 1fr 1fr;
+	gap: 60px;
+	align-items: center;
+	position: relative;
+	z-index: 2;
+}
+
+.hero-title {
+	font-size: 4rem;
+	font-weight: 800;
+	color: rgb(var(--hero-text));
+	margin-bottom: 20px;
+	display: flex;
+	align-items: center;
+	gap: 20px;
+}
+
+.gradient-text {
+	background: linear-gradient(45deg, var(--hero-accent), var(--hero-accent-hover), #d97706);
+	-webkit-background-clip: text;
+	-webkit-text-fill-color: transparent;
+	background-clip: text;
+}
+
+.emoji-bounce {
+	animation: bounce 2s infinite;
+	font-size: 4.5rem;
+}
+
+.hero-subtitle {
+	font-size: 1.4rem;
+	color: var(--hero-text-secondary);
+	margin-bottom: 40px;
+	line-height: 1.6;
+}
+
+.hero-buttons {
+	display: flex;
+	gap: 20px;
+	flex-wrap: wrap;
+}
+
+.btn {
+	display: inline-flex;
+	align-items: center;
+	padding: 15px 30px;
+	border-radius: var(--radius-full);
+	text-decoration: none;
+	font-weight: 600;
+	font-size: 1.1rem;
+	transition: all var(--transition-normal);
+	border: 2px solid transparent;
+	position: relative;
+	overflow: hidden;
+}
+
+.btn::before {
+	content: '';
+	position: absolute;
+	top: 50%;
+	left: 50%;
+	width: 0;
+	height: 0;
+	border-radius: 50%;
+	background: rgba(255, 255, 255, 0.2);
+	transform: translate(-50%, -50%);
+	transition: width var(--transition-slow), height var(--transition-slow);
+}
+
+.btn:hover::before {
+	width: 300px;
+	height: 300px;
+}
+
+.btn-primary {
+	background: var(--hero-accent);
+	color: var(--hero-accent-text);
+	box-shadow: var(--shadow-lg);
+}
+
+.btn-primary:hover {
+	background: var(--hero-accent-hover);
+	transform: translateY(-3px);
+	box-shadow: var(--shadow-hover);
+}
+
+.btn-secondary {
+	background: transparent;
+	color: rgb(var(--hero-text));
+	border: 2px solid rgba(var(--hero-text), 0.3);
+	backdrop-filter: blur(10px);
+	position: relative;
+}
+
+.btn-secondary:hover {
+	background: rgba(var(--hero-text), 0.15);
+	border-color: rgba(var(--hero-text), 0.6);
+	transform: translateY(-3px);
+	color: rgb(var(--hero-text));
+	box-shadow: var(--shadow-md);
+}
+
+.hero-image {
+	position: relative;
+	border-radius: var(--radius-xl);
+	overflow: hidden;
+	box-shadow: var(--shadow-xl);
+}
+
+.hero-image img {
+	width: 100%;
+	height: 400px;
+	object-fit: cover;
+	transition: transform var(--transition-slow);
+}
+
+.hero-image:hover img {
+	transform: scale(1.08);
+}
+
+.image-overlay {
+	position: absolute;
+	bottom: 0;
+	left: 0;
+	right: 0;
+	background: linear-gradient(transparent, rgba(0, 0, 0, 0.7));
+	padding: 30px 20px 20px;
+}
+
+.team-badge {
+	background: rgba(251, 191, 36, 0.9);
+	color: var(--hero-accent-text);
+	padding: 8px 16px;
+	border-radius: 20px;
+	font-weight: bold;
+	font-size: 0.9rem;
+}
+
+/* Sections */
+.container {
+	max-width: 1200px;
+	margin: 0 auto;
+	padding: 0 20px;
+}
+
+.section-title {
+	font-size: 2.5rem;
+	text-align: center;
+	/* Reduced bottom margin to compensate for removed sections */
+	margin-bottom: 30px;
+	color: var(--accent);
+}
+
+/* Latest Match Section */
+.latest-match {
+	/* Reduced vertical padding to keep content compact now that Stats Preview / CTA are absent */
+	padding: 60px 0;
+	background: linear-gradient(135deg, var(--bg-primary) 0%, var(--bg-secondary) 100%);
+	position: relative;
+	overflow: hidden;
+}
+
+.latest-match::before {
+	content: '';
+	position: absolute;
+	top: 0;
+	left: 0;
+	right: 0;
+	bottom: 0;
+	background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><circle cx="10" cy="10" r="1" fill="%23ffffff05"/><circle cx="30" cy="30" r="1" fill="%23ffffff05"/><circle cx="70" cy="20" r="1" fill="%23ffffff05"/><circle cx="90" cy="60" r="1" fill="%23ffffff05"/><circle cx="50" cy="80" r="1" fill="%23ffffff05"/></svg>') repeat;
+	pointer-events: none;
+	opacity: 0.5;
+}
+
+[data-theme="dark"] .latest-match::before {
+	background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><circle cx="10" cy="10" r="1" fill="%23ffffff10"/><circle cx="30" cy="30" r="1" fill="%23ffffff10"/><circle cx="70" cy="20" r="1" fill="%23ffffff10"/><circle cx="90" cy="60" r="1" fill="%23ffffff10"/><circle cx="50" cy="80" r="1" fill="%23ffffff10"/></svg>') repeat;
+}
+
+.latest-match-content {
+	display: grid;
+	grid-template-columns: 1.2fr 1fr;
+	gap: 80px;
+	align-items: center;
+	position: relative;
+	z-index: 2;
+}
+
+.match-badge {
+	display: inline-flex;
+	align-items: center;
+	gap: 8px;
+	background: linear-gradient(45deg, #ef4444, #f97316);
+	color: white;
+	padding: 12px 20px;
+	border-radius: 25px;
+	font-weight: 600;
+	font-size: 0.9rem;
+	margin-bottom: 25px;
+	box-shadow: 0 8px 25px rgba(239, 68, 68, 0.3);
+	animation: pulse-glow 2s infinite;
+}
+
+.match-icon {
+	font-size: 1.1rem;
+	animation: flame-flicker 1.5s infinite;
+}
+
+.latest-match-title {
+	font-size: 3rem;
+	font-weight: 800;
+	color: rgb(var(--text-primary));
+	margin-bottom: 25px;
+	line-height: 1.2;
+}
+
+.latest-match-description {
+	font-size: 1.2rem;
+	line-height: 1.7;
+	color: rgb(var(--text-secondary));
+	margin-bottom: 35px;
+}
+
+.match-highlights {
+	display: flex;
+	flex-direction: column;
+	gap: 15px;
+	margin-bottom: 40px;
+}
+
+.highlight-item {
+	display: flex;
+	align-items: center;
+	gap: 15px;
+	padding: 12px 0;
+	border-bottom: 1px solid rgba(var(--border-light), 0.8);
+}
+
+.highlight-item:last-child {
+	border-bottom: none;
+}
+
+.highlight-icon {
+	font-size: 1.1rem;
+	color: rgb(var(--text-secondary));
+	font-weight: 500;
+	white-space: nowrap;
+}
+
+.highlight-item span:last-child {
+	color: rgb(var(--text-secondary));
+	font-weight: 500;
+}
+
+.latest-match-actions {
+	display: flex;
+	gap: 20px;
+	flex-wrap: wrap;
+}
+
+.latest-match-visual {
+	position: relative;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+}
+
+.basketball-decoration-container {
+	position: absolute;
+	bottom: 20px;
+	right: 5%;
+	z-index: 1;
+	pointer-events: none;
+}
+
+.match-image-container {
+	position: relative;
+	width: 100%;
+	max-width: 400px;
+	aspect-ratio: 16/9;
+	border-radius: var(--radius-xl);
+	overflow: hidden;
+	box-shadow: var(--shadow-xl);
+	transform: perspective(1000px) rotateY(-5deg) rotateX(5deg);
+	transition: transform var(--transition-normal), box-shadow var(--transition-normal);
+}
+
+.match-preview {
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+	object-position: center;
+	transition: transform var(--transition-slow);
+}
+
+.match-image-container:hover {
+	transform: perspective(1000px) rotateY(-2deg) rotateX(2deg) scale(1.05);
+	box-shadow: var(--shadow-hover);
+}
+
+.match-image-container:hover .match-preview {
+	transform: scale(1.1);
+}
+
+.match-overlay {
+	position: absolute;
+	top: 0;
+	left: 0;
+	right: 0;
+	bottom: 0;
+	background: linear-gradient(45deg, rgba(59, 130, 246, 0.9), rgba(239, 68, 68, 0.9));
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	opacity: 0;
+	transition: opacity 0.3s ease;
+}
+
+[data-theme="dark"] .match-overlay {
+	background: linear-gradient(45deg, rgba(30, 64, 175, 0.9), rgba(220, 38, 38, 0.9));
+}
+
+.match-image-container:hover .match-overlay {
+	opacity: 1;
+}
+
+.match-result {
+	text-align: center;
+	color: white;
+	font-weight: bold;
+}
+
+.result-label {
+	display: block;
+	font-size: 1.5rem;
+	margin-bottom: 5px;
+}
+
+.result-date {
+	font-size: 1rem;
+	opacity: 0.9;
+}
+
+.basketball-decoration {
+	position: relative;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	opacity: 0.9;
+}
+
+.basketball-icon {
+	font-size: 4rem;
+	animation: basketball-bounce 3s infinite ease-in-out;
+	filter: drop-shadow(0 10px 20px rgba(251, 191, 36, 0.3));
+}
+
+.court-lines {
+	position: absolute;
+	width: 150px;
+	height: 150px;
+	border: 3px solid var(--accent);
+	border-radius: 50%;
+	opacity: 0.3;
+	animation: court-pulse 4s infinite;
+}
+
+.court-lines::before,
+.court-lines::after {
+	content: '';
+	position: absolute;
+	top: 50%;
+	left: 50%;
+	transform: translate(-50%, -50%);
+	border: 2px solid var(--accent);
+	border-radius: 50%;
+	opacity: 0.5;
+}
+
+.court-lines::before {
+	width: 100px;
+	height: 100px;
+	animation: court-pulse 4s infinite 0.5s;
+}
+
+.court-lines::after {
+	width: 50px;
+	height: 50px;
+	animation: court-pulse 4s infinite 1s;
+}
+
+/* Stats Preview Section */
+.stats-preview {
+	padding: 100px 0;
+	background: linear-gradient(135deg, var(--bg-secondary) 0%, var(--bg-tertiary) 100%);
+}
+
+.features-grid {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+	gap: 40px;
+}
+
+.feature-card {
+	background: var(--card-bg);
+	padding: 40px 30px;
+	border-radius: var(--radius-xl);
+	text-align: center;
+	box-shadow: var(--shadow-md);
+	transition: transform var(--transition-normal), box-shadow var(--transition-normal), background-color var(--transition-theme);
+	border-top: 4px solid var(--accent);
+	position: relative;
+	overflow: hidden;
+}
+
+.feature-card::before {
+	content: '';
+	position: absolute;
+	top: 0;
+	left: -100%;
+	width: 100%;
+	height: 100%;
+	background: linear-gradient(90deg, transparent, rgba(35, 55, 255, 0.1), transparent);
+	transition: left var(--transition-slow);
+}
+
+.feature-card:hover::before {
+	left: 100%;
+}
+
+.feature-card:hover {
+	transform: translateY(-12px);
+	box-shadow: var(--shadow-xl);
+}
+
+.feature-icon {
+	font-size: 3rem;
+	margin-bottom: 20px;
+}
+
+.feature-card h3 {
+	font-size: 1.5rem;
+	color: var(--accent);
+	margin-bottom: 15px;
+}
+
+.feature-card p {
+	color: rgb(var(--text-secondary));
+	line-height: 1.6;
+	margin-bottom: 20px;
+}
+
+.feature-highlight {
+	background: linear-gradient(45deg, #1e40af, #3b82f6);
+	color: white;
+	padding: 8px 16px;
+	border-radius: 15px;
+	font-size: 0.9rem;
+	font-weight: 600;
+	display: inline-block;
+}
+
+/* Team Info Section */
+.team-info {
+	/* Slightly smaller section spacing to flow directly after latest-match */
+	padding: 80px 0;
+	background: var(--bg-primary);
+}
+
+.team-content {
+	display: grid;
+	grid-template-columns: 2fr 1fr;
+	gap: 60px;
+	align-items: center;
+}
+
+.team-description {
+	font-size: 1.2rem;
+	line-height: 1.8;
+	color: rgb(var(--text-secondary));
+	margin-bottom: 40px;
+}
+
+.team-stats {
+	display: flex;
+	gap: 40px;
+	flex-wrap: wrap;
+}
+
+.stat-item {
+	text-align: center;
+}
+
+.stat-number {
+	display: block;
+	font-size: 3rem;
+	font-weight: 800;
+	color: var(--accent);
+	line-height: 1;
+}
+
+.stat-label {
+	font-size: 0.9rem;
+	color: rgb(var(--text-muted));
+	text-transform: uppercase;
+	font-weight: 600;
+	letter-spacing: 1px;
+}
+
+.team-logo {
+	text-align: center;
+}
+
+.team-logo img {
+	width: 200px;
+	height: 200px;
+	object-fit: contain;
+	border-radius: 20px;
+	box-shadow: 0 10px 30px rgba(var(--shadow-color), 0.1);
+}
+
+/* Quote Section */
+.quote-section {
+	padding: 80px 0;
+	background: linear-gradient(135deg, var(--section-quote-bg-start) 0%, var(--section-quote-bg-end) 100%);
+}
+
+/* Alternate section palette (dark / accent) */
+.section--alt {
+	/* Use hero-like gradient so the alternate section feels part of the hero family */
+	background: linear-gradient(135deg, var(--hero-bg-start) 0%, var(--hero-bg-middle) 50%, var(--hero-bg-end) 100%);
+	color: rgb(var(--hero-text));
+	padding: 80px 0; /* match hero spacing */
+	min-height: 60vh;
+	position: relative;
+	overflow: hidden;
+}
+
+/* Variant that explicitly matches hero's blue palette (used on several sections) */
+.section--blue {
+	/* Use hero-like gradient so this section visually matches the hero */
+	background: linear-gradient(135deg, var(--hero-bg-start) 0%, var(--hero-bg-middle) 50%, var(--hero-bg-end) 100%);
+	color: rgb(var(--hero-text));
+	padding: 80px 0; /* match hero spacing */
+	min-height: 60vh;
+	position: relative;
+	overflow: hidden;
+}
+
+.section--blue::before {
+	/* subtle decorative overlay similar to hero */
+	content: '';
+	position: absolute;
+	top: 0;
+	left: 0;
+	right: 0;
+	bottom: 0;
+	background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000"><polygon fill="%23ffffff06" points="0,1000 1000,0 1000,1000"/></svg>');
+	pointer-events: none;
+}
+
+.section--blue .section-title {
+	color: var(--hero-accent);
+}
+
+.section--blue p,
+.section--blue .team-description,
+.section--blue .hero-quote p,
+.section--blue .hero-quote cite {
+	color: rgba(255,255,255,0.95);
+}
+
+.section--blue .stat-number {
+	color: var(--hero-accent);
+}
+
+.section--blue .team-logo img {
+	box-shadow: var(--shadow-xl);
+}
+
+/* Contact form specifics: target elements directly (inputs have no extra classes in template) */
+.contact-form label {
+	display: block;
+	margin-bottom: 6px;
+}
+
+.contact-form label span {
+	display: block;
+	font-size: 0.95rem;
+	color: rgba(var(--text-secondary), 0.95);
+	font-weight: 700;
+	margin-bottom: 8px;
+}
+
+.contact-form input[type="text"],
+.contact-form input[type="email"],
+.contact-form textarea {
+	width: 100%;
+	padding: 14px 16px;
+	border-radius: var(--radius-lg);
+	border: 1px solid rgba(var(--border-light), 0.12);
+	background: var(--card-bg);
+	color: rgb(var(--text-primary));
+	font-size: 1rem;
+	transition: box-shadow var(--transition-normal), border-color var(--transition-normal), transform var(--transition-normal);
+}
+
+/* When the form sits on a hero-like background, make inputs slightly translucent white for contrast */
+.section--blue .contact-form input[type="text"],
+.section--blue .contact-form textarea {
+	/* stronger translucent white so text contrasts better on blue */
+	background: rgba(255,255,255,0.12);
+	border: 1px solid rgba(255,255,255,0.16);
+	color: rgb(var(--hero-text));
+}
+
+.contact-form textarea { min-height: 140px; resize: vertical; }
+
+.contact-form input:focus,
+.contact-form textarea:focus {
+	outline: none;
+	border-color: var(--hero-accent);
+	box-shadow: 0 12px 40px rgba(59,130,246,0.16);
+	transform: translateY(-1px);
+}
+
+.contact-form .form-actions {
+	display: flex;
+	gap: 12px;
+	align-items: center;
+	justify-content: flex-start; /* moved send button to the left */
+	margin-top: 8px;
+}
+
+.contact-form .form-actions .btn {
+	padding: 12px 20px;
+}
+
+/* Sending state: dim the button and show wait cursor */
+.contact-form.is-sending .btn-primary {
+	opacity: 0.9;
+	cursor: wait;
+	transform: none;
+}
+
+/* Success state: subtle glow and keep the success card visible */
+.contact-form.is-success .btn-primary {
+	box-shadow: 0 8px 30px rgba(16,185,129,0.12);
+}
+
+/* Success card styling inside the success container */
+.contact-success .success-card {
+	display: inline-flex;
+	gap: 12px;
+	align-items: center;
+	padding: 10px 14px;
+	border-radius: 12px;
+	background: linear-gradient(90deg,#10b981,#06b6d4);
+	color: white;
+	font-weight: 700;
+}
+
+.contact-success .success-card svg {
+	width: 20px;
+	height: 20px;
+}
+
+/* When inside the blue/hero section, adjust button visuals to pop */
+.section--blue .contact-form .btn-primary {
+	background: var(--hero-accent);
+	color: var(--hero-accent-text);
+	border: 2px solid rgba(255,255,255,0.06);
+}
+
+.section--blue .contact-form .btn-primary:hover { transform: translateY(-3px); }
+
+/* Small screens: make layout single-column and center actions */
+@media (max-width: 768px) {
+	.contact-form {
+		grid-template-columns: 1fr;
+		gap: 18px;
+	}
+
+	.contact-form .form-actions {
+		justify-content: center;
+	}
+}
+
+.section--alt::before {
+	/* subtle decorative overlay similar to hero */
+	content: '';
+	position: absolute;
+	top: 0;
+	left: 0;
+	right: 0;
+	bottom: 0;
+	background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000"><polygon fill="%23ffffff06" points="0,1000 1000,0 1000,1000"/></svg>');
+	pointer-events: none;
+}
+
+.section--alt .section-title {
+	color: var(--hero-accent);
+}
+
+.section--alt p,
+.section--alt .team-description,
+.section--alt .hero-quote p,
+.section--alt .hero-quote cite {
+	color: rgba(255,255,255,0.95);
+}
+
+.section--alt .stat-number {
+	color: var(--hero-accent);
+}
+
+.section--alt .team-logo img {
+	box-shadow: var(--shadow-xl);
+}
+
+/* Ensure badges and highlights adapt to the hero palette */
+.section--alt .match-badge,
+.section--alt .team-badge {
+	box-shadow: 0 8px 25px rgba(0,0,0,0.25);
+	background: linear-gradient(45deg, var(--hero-accent), var(--hero-accent-hover));
+	color: var(--hero-accent-text);
+}
+
+.hero-quote {
+	text-align: center;
+	color: rgb(var(--hero-text));
+	max-width: 800px;
+	margin: 0 auto;
+}
+
+.quote-icon {
+	font-size: 3rem;
+	display: block;
+	margin-bottom: 20px;
+	opacity: 0.7;
+}
+
+.hero-quote p {
+	font-size: 2rem;
+	font-style: italic;
+	line-height: 1.4;
+	margin-bottom: 20px;
+	font-weight: 300;
+}
+
+.hero-quote cite {
+	font-size: 1.2rem;
+	opacity: 0.8;
+	font-style: normal;
+	font-weight: 600;
+}
+
+.hero-quote cite::before {
+	content: "— ";
+}
+
+/* CTA Section */
+.cta-section {
+	padding: 100px 0;
+	background: linear-gradient(135deg, var(--section-cta-bg-start) 0%, var(--section-cta-bg-end) 100%);
+}
+
+.cta-content {
+	text-align: center;
+	color: var(--section-cta-text);
+}
+
+.quote-section {
+	/* Make quote section visually match latest-match: similar gradient and spacing */
+	padding: 60px 0;
+	background: linear-gradient(135deg, var(--bg-primary) 0%, var(--bg-secondary) 100%);
+	position: relative;
+	overflow: hidden;
+}
+
+.quote-section::before {
+	content: '';
+	position: absolute;
+	top: 0;
+	left: 0;
+	right: 0;
+	bottom: 0;
+	background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><circle cx="10" cy="10" r="1" fill="%23ffffff05"/><circle cx="30" cy="30" r="1" fill="%23ffffff05"/><circle cx="70" cy="20" r="1" fill="%23ffffff05"/><circle cx="90" cy="60" r="1" fill="%23ffffff05"/><circle cx="50" cy="80" r="1" fill="%23ffffff05"/></svg>') repeat;
+	opacity: 0.25;
+	pointer-events: none;
+}
+
+.hero-quote {
+	text-align: center;
+	color: rgb(var(--text-primary));
+	max-width: 900px;
+	margin: 0 auto;
+}
+
+.quote-icon {
+	font-size: 3.5rem;
+	display: block;
+	margin-bottom: 20px;
+	opacity: 0.9;
+}
+
+.hero-quote p {
+	font-size: 2.4rem; /* a bit larger to stand like a section headline */
+	font-style: italic;
+	line-height: 1.3;
+	margin-bottom: 20px;
+	font-weight: 400;
+	color: rgb(var(--text-primary));
+}
+
+.hero-quote cite {
+	font-size: 1.1rem;
+	opacity: 0.9;
+	font-style: normal;
+	font-weight: 600;
+	color: rgba(var(--text-secondary), 0.9);
+}
+
+
+.hero-quote cite::before {
+    content: "— ";
+}
+
+/* end of responsive adjustments handled below */
+
+@media (max-width: 768px) {
+	.hero {
+		padding: 60px 20px;
+		min-height: auto;
+	}
+
+	.hero-content {
+		grid-template-columns: 1fr;
+		text-align: center;
+		gap: 40px;
+	}
+
+	.hero-title {
+		font-size: 2.5rem;
+		justify-content: center;
+	}
+
+	.hero-subtitle {
+		font-size: 1.1rem;
+	}
+
+	.hero-buttons {
+		justify-content: center;
+	}
+
+	.section-title {
+		font-size: 2rem;
+	}
+
+	.features-grid {
+		grid-template-columns: 1fr;
+	}
+
+	.team-content {
+		grid-template-columns: 1fr;
+		text-align: center;
+	}
+
+	.team-stats {
+		justify-content: center;
+	}
+
+	.hero-quote p {
+		font-size: 1.4rem;
+	}
+
+	.cta-content h2 {
+		font-size: 2rem;
+	}
+
+	.cta-buttons {
+		flex-direction: column;
+		align-items: center;
+	}
+
+	.latest-match-content {
+		grid-template-columns: 1fr;
+		gap: 50px;
+		text-align: center;
+	}
+
+	.latest-match-title {
+		font-size: 2.2rem;
+	}
+
+	.latest-match-actions {
+		justify-content: center;
+	}
+
+	.match-image-container {
+		transform: none;
+	}
+
+	.match-image-container:hover {
+		transform: scale(1.02);
+	}
+
+	.basketball-decoration-container {
+		position: static;
+		margin-top: 30px;
+		opacity: 0.9;
+	}
+
+	.basketball-icon {
+		font-size: 3rem;
+	}
+
+	.court-lines {
+		width: 120px;
+		height: 120px;
+	}
+
+	.court-lines::before {
+		width: 80px;
+		height: 80px;
+	}
+
+	.court-lines::after {
+		width: 40px;
+		height: 40px;
+	}
+}
+
+@keyframes bounce {
+	0%, 20%, 50%, 80%, 100% {
+		transform: translateY(0);
+	}
+	40% {
+		transform: translateY(-10px);
+	}
+	60% {
+		transform: translateY(-5px);
+	}
+}
+
+@keyframes pulse-glow {
+	0%, 100% {
+		box-shadow: 0 8px 25px rgba(239, 68, 68, 0.3);
+	}
+	50% {
+		box-shadow: 0 12px 35px rgba(239, 68, 68, 0.5);
+	}
+}
+
+@keyframes flame-flicker {
+	0%, 100% {
+		transform: scale(1) rotate(0deg);
+	}
+	25% {
+		transform: scale(1.1) rotate(2deg);
+	}
+	75% {
+		transform: scale(0.95) rotate(-1deg);
+	}
+}
+
+@keyframes basketball-bounce {
+	0%, 100% {
+		transform: translateY(0px);
+	}
+	50% {
+		transform: translateY(-15px);
+	}
+}
+
+@keyframes court-pulse {
+	0%, 100% {
+		transform: translate(-50%, -50%) scale(1);
+		opacity: 0.3;
+	}
+	50% {
+		transform: translate(-50%, -50%) scale(1.1);
+		opacity: 0.1;
+	}
+}
+
+/* Contact section styles */
+
+.contact-section {
+	/* keep spacing consistent with other sections */
+	padding: 80px 0;
+	background: var(--bg-primary);
+	color: rgb(var(--text-primary));
+}
+
+.contact-form {
+	max-width: 900px;
+	margin: 24px auto 0;
+	display: grid;
+	/* stacked inputs: single column for consistent full-width fields */
+	grid-template-columns: 1fr;
+	gap: 18px;
+	align-items: start;
+}
+
+.contact-form .field {
+	display: flex;
+	flex-direction: column;
+	gap: 8px;
+}
+
+.contact-form label {
+	font-size: 0.95rem;
+	color: rgba(var(--text-secondary), 0.95);
+	font-weight: 700;
+	display: block;
+}
+
+.contact-input,
+.contact-textarea,
+.contact-form input[type="text"],
+.contact-form textarea {
+	width: 100%;
+	padding: 14px 16px;
+	border-radius: var(--radius-lg);
+	border: 1px solid rgba(var(--border-light), 0.12);
+	background: var(--card-bg);
+	color: rgb(var(--text-primary));
+	font-size: 1rem;
+	transition: box-shadow var(--transition-normal), border-color var(--transition-normal), transform var(--transition-normal);
+	margin: 0; /* reset default margins */
+}
+
+/* ensure inputs have consistent spacing when stacked */
+.contact-form input[type="text"],
+.contact-form textarea {
+	margin-bottom: 6px;
+}
+
+.contact-textarea {
+	min-height: 140px;
+	resize: vertical;
+}
+
+.contact-input:focus,
+.contact-textarea:focus {
+	outline: none;
+	border-color: var(--accent);
+	box-shadow: 0 6px 20px rgba(59,130,246,0.08);
+	transform: translateY(-1px);
+}
+
+.contact-actions {
+	display: flex;
+	gap: 14px;
+	align-items: center;
+	justify-content: flex-end;
+}
+
+.contact-actions .btn {
+	padding: 12px 22px;
+	font-size: 1rem;
+}
+
+.contact-success {
+	display: none; /* shown programmatically */
+	align-items: center;
+	gap: 12px;
+	padding: 12px 16px;
+	border-radius: var(--radius-xl);
+	color: white;
+	background: linear-gradient(90deg, #10b981, #06b6d4);
+	box-shadow: var(--shadow-md);
+	font-weight: 700;
+}
+
+.contact-success.show {
+	display: inline-flex;
+	animation: success-pop 420ms cubic-bezier(.2,.9,.3,1);
+}
+
+.contact-error {
+	display: none;
+	padding: 12px 16px;
+	border-radius: var(--radius-xl);
+	background: linear-gradient(90deg, #ef4444, #f97316);
+	color: white;
+	box-shadow: var(--shadow-md);
+}
+
+.contact-error.show {
+	display: inline-flex;
+	animation: success-pop 420ms cubic-bezier(.2,.9,.3,1);
+}
+
+/* Show the success container when the form has is-success (JS toggles this) */
+.contact-form.is-success .contact-success {
+	display: inline-flex;
+	align-items: center;
+	gap: 12px;
+	animation: success-pop 420ms cubic-bezier(.2,.9,.3,1);
+}
+
+/* Button spinner */
+.btn-spinner {
+	display: none;
+	width: 16px;
+	height: 16px;
+	border-radius: 50%;
+	border: 2px solid rgba(255,255,255,0.6);
+	border-top-color: transparent;
+	margin-left: 8px;
+	vertical-align: middle;
+}
+
+.contact-form.is-sending .btn-spinner {
+	display: inline-block;
+	animation: spin 0.9s linear infinite;
+}
+
+@keyframes spin {
+	to { transform: rotate(360deg); }
+}
+
+.contact-info {
+	display: flex;
+	flex-direction: column;
+	gap: 12px;
+	padding: 18px;
+	border-radius: var(--radius-xl);
+	background: linear-gradient(180deg, rgba(59,130,246,0.03), rgba(59,130,246,0.01));
+	border: 1px solid rgba(var(--border-light), 0.06);
+}
+
+.contact-info .info-item {
+	display: flex;
+	gap: 12px;
+	align-items: center;
+	color: rgb(var(--text-secondary));
+}
+
+.contact-note {
+	font-size: 0.9rem;
+	color: rgba(var(--text-secondary), 0.95);
+}
+
+@media (max-width: 768px) {
+	.contact-form {
+		grid-template-columns: 1fr;
+		gap: 20px;
+		padding: 0 20px;
+	}
+
+	.contact-actions {
+		justify-content: center;
+	}
+
+	.contact-info {
+		order: 3; /* show after the form fields on small screens */
+	}
+}
+
+@keyframes success-pop {
+	0% { transform: translateY(6px) scale(0.98); opacity: 0; }
+	60% { transform: translateY(-4px) scale(1.02); opacity: 1; }
+	100% { transform: translateY(0) scale(1); opacity: 1; }
+}
+
+/* Ensure contact-section uses hero blue palette when combined with section--blue
+   This is specific to override the generic `.contact-section` rules above. */
+.contact-section.section--blue {
+	background: linear-gradient(135deg, var(--hero-bg-start) 0%, var(--hero-bg-middle) 50%, var(--hero-bg-end) 100%);
+	color: rgb(var(--hero-text));
+	padding: 80px 0;
+	min-height: 60vh;
+	position: relative;
+	overflow: hidden;
+}
+
+.contact-section.section--blue::before {
+	content: '';
+	position: absolute;
+	top: 0;
+	left: 0;
+	right: 0;
+	bottom: 0;
+	background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000"><polygon fill="%23ffffff06" points="0,1000 1000,0 1000,1000"/></svg>');
+	pointer-events: none;
+}
+
+.contact-section.section--blue .section-title {
+	color: var(--hero-accent);
+}
+
+.contact-section.section--blue p,
+.contact-section.section--blue .contact-note,
+.contact-section.section--blue .contact-info .info-item {
+	color: rgba(255,255,255,0.95);
+}
+
+.contact-section.section--blue .contact-success {
+	background: linear-gradient(90deg,#10b981,#06b6d4);
+	color: white;
+}
+
+.contact-section.section--blue .contact-form input[type="text"],
+.contact-section.section--blue .contact-form textarea {
+	background: rgba(255,255,255,0.12);
+	border: 1px solid rgba(255,255,255,0.16);
+	color: rgb(var(--hero-text));
+}
+
+.contact-section.section--blue .contact-form label,
+.contact-section.section--blue .contact-form label span {
+	/* Use the hero accent (yellow) so labels match the section title */
+	color: var(--hero-accent);
+	font-weight: 700;
+}
+
+.contact-section.section--blue .contact-form input::placeholder,
+.contact-section.section--blue .contact-form textarea::placeholder {
+	color: rgba(255,255,255,0.78);
+	opacity: 1;
+}
+
+.contact-section.section--blue .contact-form input:focus,
+.contact-section.section--blue .contact-form textarea:focus {
+	border-color: var(--hero-accent);
+	box-shadow: 0 14px 50px rgba(59,130,246,0.18);
+}
+
+/* Update Notice Section */
+.update-notice {
+	padding: 60px 20px;
+	background: linear-gradient(135deg, #f0fdf4 0%, #f5f3ff 50%, #fdf2f8 100%);
+}
+
+.update-notice .container {
+	max-width: 900px;
+	margin: 0 auto;
+}
+
+.update-card {
+	background: linear-gradient(135deg, rgba(255, 255, 255, 0.95) 0%, rgba(255, 255, 255, 0.98) 100%);
+	border-radius: var(--radius-xl);
+	padding: 50px 40px;
+	text-align: center;
+	box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+	border: 2px solid rgba(59, 130, 246, 0.1);
+	transition: all var(--transition-normal);
+	animation: slideInUp 0.6s ease-out;
+}
+
+.update-card:hover {
+	box-shadow: 0 20px 40px rgba(59, 130, 246, 0.15);
+	border-color: rgba(59, 130, 246, 0.2);
+	transform: translateY(-5px);
+}
+
+.update-icon {
+	font-size: 3rem;
+	margin-bottom: 20px;
+	display: block;
+	animation: spinReverse 2s linear infinite;
+}
+
+.update-title {
+	font-size: 2.2rem;
+	font-weight: 700;
+	color: rgb(var(--text-primary));
+	margin-bottom: 15px;
+	background: linear-gradient(45deg, var(--accent), #7c3aed);
+	-webkit-background-clip: text;
+	-webkit-text-fill-color: transparent;
+	background-clip: text;
+}
+
+.update-description {
+	font-size: 1.1rem;
+	color: rgb(var(--text-secondary));
+	margin-bottom: 40px;
+	line-height: 1.8;
+	max-width: 600px;
+	margin-left: auto;
+	margin-right: auto;
+}
+
+.update-features {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+	gap: 25px;
+	margin-top: 35px;
+}
+
+.feature-item {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: 12px;
+	padding: 20px;
+	background: linear-gradient(135deg, rgba(59, 130, 246, 0.05) 0%, rgba(168, 85, 247, 0.05) 100%);
+	border-radius: var(--radius-lg);
+	transition: all var(--transition-normal);
+}
+
+.feature-item:hover {
+	background: linear-gradient(135deg, rgba(59, 130, 246, 0.1) 0%, rgba(168, 85, 247, 0.1) 100%);
+	transform: translateY(-3px);
+}
+
+.feature-icon {
+	font-size: 2.5rem;
+	animation: bounce 2s infinite;
+}
+
+.feature-icon:nth-child(1) { animation-delay: 0s; }
+.feature-icon:nth-child(2) { animation-delay: 0.2s; }
+.feature-icon:nth-child(3) { animation-delay: 0.4s; }
+
+.feature-text {
+	font-weight: 600;
+	color: rgb(var(--text-primary));
+	font-size: 0.95rem;
+}
+
+@keyframes slideInUp {
+	from {
+		opacity: 0;
+		transform: translateY(30px);
+	}
+	to {
+		opacity: 1;
+		transform: translateY(0);
+	}
+}
+
+@keyframes spinReverse {
+	from {
+		transform: rotate(0deg);
+	}
+	to {
+		transform: rotate(-360deg);
+	}
+}

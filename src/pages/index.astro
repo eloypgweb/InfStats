@@ -1,0 +1,169 @@
+---
+import BaseHead from '../components/BaseHead.astro';
+import Footer from '../components/Footer.astro';
+import Header from '../components/Header.astro';
+import { SITE_DESCRIPTION, SITE_TITLE } from '../consts';
+import mainImg from '../assets/mainimg.png';
+import teamLogo from '../assets/logolega.jpg';
+import '../styles/index.css';
+
+// i18n
+import { getTranslations } from '../i18n/translations';
+const t = getTranslations('es').index;
+---
+
+<!doctype html>
+<html lang="es">
+	<head>
+		<BaseHead title={SITE_TITLE} description={SITE_DESCRIPTION} />
+	</head>
+	<body>
+		<Header />
+		
+		<section class="hero section--blue">
+			<div class="hero-content">
+				<div class="hero-text">
+					<h1 class="hero-title">
+						<span class="emoji-bounce">🏀</span>
+						<span class="gradient-text" data-i18n="heroTitle">{t.heroTitle}</span>
+					</h1>
+					<p class="hero-subtitle" data-i18n="heroSubtitle" set:html={t.heroSubtitle}>
+					</p>
+					<div class="hero-buttons">
+						<a href="/jornadas" class="btn btn-primary" data-i18n="btnViewStats">{t.btnViewStats}</a>
+						<a href="#team-summary" class="btn btn-secondary" data-i18n="btnViewPlays">{t.btnViewPlays}</a>
+					</div>
+				</div>
+				<div class="hero-image">
+					<img src={mainImg.src} alt="InfStats portada" />
+					<div class="image-overlay">
+						<span class="team-badge" data-i18n="teamBadge">{t.teamBadge}</span>
+					</div>
+				</div>
+			</div>
+		</section>
+		<section class="latest-match section--white">
+			<div class="container">
+				<div class="latest-match-content">
+					<div class="latest-match-info">
+						<div class="match-badge">
+							<span class="match-icon" data-i18n="latestMatchBadge" set:html={t.latestMatchBadge}></span>
+						</div>
+						<h2 class="latest-match-title" data-i18n="latestMatchTitle" set:html={t.latestMatchTitle}>
+						</h2>
+						<p class="latest-match-description" data-i18n="latestMatchDescription">
+							{t.latestMatchDescription}
+						</p>
+						<div class="match-highlights">
+							<div class="highlight-item">
+								<span class="highlight-icon" data-i18n="highlightStats">{t.highlightStats}</span>
+							</div>
+							<div class="highlight-item">
+								<span class="highlight-icon" data-i18n="highlightMVP">{t.highlightMVP}</span>
+							</div>
+						</div>
+						<div class="latest-match-actions">
+							<a href="/jornadas/pretemporada" class="btn btn-primary btn-large" data-i18n="btnViewFullStats">
+								{t.btnViewFullStats}
+							</a>
+						</div>
+					</div>
+					<div class="latest-match-visual">
+						<div class="match-image-container">
+							<img src={mainImg.src} alt="Pretemporada" class="match-preview" />
+							<div class="match-overlay">
+								<div class="match-result">
+									<span class="result-label" data-i18n="matchResultLabel">{t.matchResultLabel}</span>
+									<span class="result-date" data-i18n="matchResultDate">{t.matchResultDate}</span>
+								</div>
+							</div>
+						</div>
+					</div>
+				</div>
+				<!-- Basketball decoration moved outside the content grid -->
+				<div class="basketball-decoration-container">
+					<div class="basketball-decoration">
+						<div class="basketball-icon">🏀</div>
+						<div class="court-lines"></div>
+					</div>
+				</div>
+			</div>
+		</section>
+
+	<section class="team-info section--blue" id="team-summary">
+			<div class="container">
+				<div class="team-content">
+					<div class="team-text">
+						<h2 class="section-title" data-i18n="teamTitle">{t.teamTitle}</h2>
+						<p class="team-description" data-i18n="teamDescription" set:html={t.teamDescription}>
+						</p>
+						<div class="team-stats">
+							<div class="stat-item">
+								<span class="stat-number">1</span>
+								<span class="stat-label" data-i18n="statMatchesWon">{t.statMatchesWon}</span>
+							</div>
+							<div class="stat-item">
+								<span class="stat-number">?</span>
+								<span class="stat-label" data-i18n="statPlayersCount">{t.statPlayersCount}</span>
+							</div>
+						</div>
+					</div>
+					<div class="team-logo">
+						<img src={teamLogo.src} alt="InfStats equipo" />
+					</div>
+				</div>
+			</div>
+		</section>
+		<section class="quote-section section--white">
+			<div class="container">
+				<blockquote class="hero-quote">
+					<span class="quote-icon">💭</span>
+					<p data-i18n="quote">{t.quote}</p>
+					<cite data-i18n="quoteAuthor">{t.quoteAuthor}</cite>
+				</blockquote>
+			</div>
+		</section>
+
+		<Footer />
+		<script>
+			import { translations } from '../i18n/translations';
+			import type { Language } from '../i18n/translations';
+
+			const htmlKeys = new Set(['heroSubtitle', 'latestMatchBadge', 'latestMatchTitle', 'teamDescription']);
+
+			function updateIndexLanguage(lang: Language): void {
+				const t = translations[lang].index;
+
+				document.querySelectorAll('[data-i18n]').forEach((element) => {
+					const key = element.getAttribute('data-i18n') as keyof typeof t;
+					if (!key || !t[key]) return;
+
+					const value = t[key] as string;
+					if (htmlKeys.has(String(key))) {
+						element.innerHTML = value;
+					} else {
+						element.textContent = value;
+					}
+				});
+			}
+
+			function initIndexLanguageSync(): void {
+				const currentLang = (document.documentElement.getAttribute('data-language') || 'es') as Language;
+				updateIndexLanguage(currentLang);
+			}
+
+			window.addEventListener('languageChanged', ((event: CustomEvent<{ language: Language }>) => {
+				const lang = event?.detail?.language || 'es';
+				updateIndexLanguage(lang);
+			}) as EventListener);
+
+			if (document.readyState === 'loading') {
+				document.addEventListener('DOMContentLoaded', initIndexLanguageSync);
+			} else {
+				initIndexLanguageSync();
+			}
+
+			document.addEventListener('astro:page-load', initIndexLanguageSync);
+		</script>
+	</body>
+</html>

@@ -1,0 +1,46 @@
+---
+import BaseHead from '../../components/BaseHead.astro';
+import Footer from '../../components/Footer.astro';
+import Header from '../../components/Header.astro';
+import { SITE_DESCRIPTION, SITE_TITLE } from '../../consts';
+import mainImg from '../../assets/mainimg.png';
+import jornadas from '../../data/jornadas.json';
+import '../../styles/jornadas-index.css';
+import { getTranslations } from '../../i18n/translations';
+const t = getTranslations('es').jornadas;
+
+const sortedJornadas = jornadas.map((jornada) => ({
+	...jornada,
+	pubDate: new Date(jornada.pubDate),
+}));
+---
+
+<!doctype html>
+<html lang="es">
+	<head>
+		<BaseHead title={SITE_TITLE} description={SITE_DESCRIPTION} />
+	</head>
+	<body>
+		<Header />
+		<main>
+			<section>
+				<ul>
+					{sortedJornadas.map((jornada) => (
+						<li>
+							<a href={`/jornadas/${jornada.slug}/`}>
+									<div class="jornada-thumb">
+										<img src={mainImg.src} alt={jornada.title} />
+									</div>
+								<div class="content">
+									<h4 class="title">{jornada.title}</h4>
+									<p class="date">{jornada.description}</p>
+								</div>
+							</a>
+						</li>
+					))}
+				</ul>
+			</section>
+		</main>
+		<Footer />
+	</body>
+</html>
