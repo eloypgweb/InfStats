@@ -20,7 +20,7 @@ export const translations = {
       highlightMVP: 'Contenido en preparacion',
       btnViewFullStats: 'Ver Jornada',
       matchResultLabel: 'Pretemporada',
-      matchResultDate: 'Contenido en blanco',
+      matchResultDate: 'Hoja de ruta',
 
       whatYouFindTitle: 'Que encontraras',
       feature1Title: 'Jornada activa',
